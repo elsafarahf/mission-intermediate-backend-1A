@@ -1,0 +1,245 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="VideoBelajar ERD" id="videobelajar-erd">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Title -->
+        <mxCell id="title" value="VideoBelajar Platform - Entity Relationship Diagram" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#1f497d;" vertex="1" parent="1">
+          <mxGeometry x="400" y="10" width="400" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- User Entity -->
+        <mxCell id="user" value="User&#xa;&#xa;PK: user_id&#xa;username&#xa;email&#xa;password&#xa;full_name&#xa;phone_number&#xa;profile_picture&#xa;registration_date&#xa;last_login" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#000000;rounded=1;shadow=1;glass=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="70" width="170" height="180" as="geometry" />
+        </mxCell>
+        
+        <!-- Tutor Entity -->
+        <mxCell id="tutor" value="Tutor&#xa;&#xa;PK: tutor_id&#xa;FK: user_id&#xa;expertise&#xa;bio&#xa;rating&#xa;total_students&#xa;verification_status" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#000000;rounded=1;shadow=1;glass=0;" vertex="1" parent="1">
+          <mxGeometry x="320" y="70" width="170" height="140" as="geometry" />
+        </mxCell>
+        
+        <!-- Course_Category Entity -->
+        <mxCell id="kategori" value="Course_Category&#xa;&#xa;PK: category_id&#xa;category_name&#xa;description&#xa;icon" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#000000;rounded=1;shadow=1;glass=0;" vertex="1" parent="1">
+          <mxGeometry x="580" y="70" width="170" height="100" as="geometry" />
+        </mxCell>
+        
+        <!-- Course Entity (Central) -->
+        <mxCell id="kelas" value="Course&#xa;&#xa;PK: course_id&#xa;FK: tutor_id&#xa;FK: category_id&#xa;course_name&#xa;description&#xa;price&#xa;total_duration&#xa;level&#xa;thumbnail&#xa;status&#xa;created_date" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#000000;rounded=1;shadow=1;glass=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="320" y="280" width="170" height="200" as="geometry" />
+        </mxCell>
+        
+        <!-- Course_Module Entity -->
+        <mxCell id="modul" value="Course_Module&#xa;&#xa;PK: module_id&#xa;FK: course_id&#xa;module_name&#xa;sequence&#xa;description" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#000000;rounded=1;shadow=1;glass=0;" vertex="1" parent="1">
+          <mxGeometry x="580" y="280" width="170" height="120" as="geometry" />
+        </mxCell>
+        
+        <!-- Material Entity -->
+        <mxCell id="material" value="Material&#xa;&#xa;PK: material_id&#xa;FK: module_id&#xa;material_type&#xa;title&#xa;content&#xa;duration&#xa;sequence" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#e6d0de;strokeColor=#996185;fontColor=#000000;rounded=1;shadow=1;glass=0;" vertex="1" parent="1">
+          <mxGeometry x="820" y="280" width="170" height="140" as="geometry" />
+        </mxCell>
+        
+        <!-- My_Course Entity -->
+        <mxCell id="kelas_saya" value="My_Course&#xa;&#xa;PK: enrollment_id&#xa;FK: user_id&#xa;FK: course_id&#xa;enrollment_date&#xa;progress_percentage&#xa;status&#xa;last_accessed" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#d0cee2;strokeColor=#56517e;fontColor=#000000;rounded=1;shadow=1;glass=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="320" width="170" height="140" as="geometry" />
+        </mxCell>
+        
+        <!-- Order Entity -->
+        <mxCell id="order" value="Order&#xa;&#xa;PK: order_id&#xa;FK: user_id&#xa;FK: course_id&#xa;total_amount&#xa;order_date&#xa;status" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#fad9d5;strokeColor=#ae4132;fontColor=#000000;rounded=1;shadow=1;glass=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="520" width="170" height="120" as="geometry" />
+        </mxCell>
+        
+        <!-- Payment Entity -->
+        <mxCell id="pembayaran" value="Payment&#xa;&#xa;PK: payment_id&#xa;FK: order_id&#xa;payment_method&#xa;amount&#xa;payment_date&#xa;status&#xa;transaction_id" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#cdeb8b;strokeColor=#36393d;fontColor=#000000;rounded=1;shadow=1;glass=0;" vertex="1" parent="1">
+          <mxGeometry x="320" y="520" width="170" height="140" as="geometry" />
+        </mxCell>
+        
+        <!-- Pretest Entity -->
+        <mxCell id="pretest" value="Pretest&#xa;&#xa;PK: pretest_id&#xa;FK: course_id&#xa;title&#xa;description&#xa;passing_score" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#f9f2e7;strokeColor=#d79b00;fontColor=#000000;rounded=1;shadow=1;glass=0;" vertex="1" parent="1">
+          <mxGeometry x="580" y="470" width="170" height="120" as="geometry" />
+        </mxCell>
+        
+        <!-- Review Entity -->
+        <mxCell id="review" value="Review&#xa;&#xa;PK: review_id&#xa;FK: user_id&#xa;FK: course_id&#xa;rating&#xa;comment&#xa;review_date" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#000000;rounded=1;shadow=1;glass=0;" vertex="1" parent="1">
+          <mxGeometry x="820" y="470" width="170" height="120" as="geometry" />
+        </mxCell>
+        
+        <!-- Relationships with Labels -->
+        <!-- User to Tutor (1:1) -->
+        <mxCell id="rel1" value="becomes" style="endArrow=none;html=1;exitX=1;exitY=0.3;entryX=0;entryY=0.3;strokeColor=#9673a6;strokeWidth=3;fontColor=#9673a6;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="user" target="tutor">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="220" y="124" as="sourcePoint" />
+            <mxPoint x="320" y="124" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="card1_1" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="225" y="110" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="card1_2" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="295" y="110" width="20" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Tutor to Produk_Kelas (1:N) -->
+        <mxCell id="rel2" value="creates" style="endArrow=none;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#82b366;strokeWidth=3;fontColor=#82b366;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="tutor" target="kelas">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="405" y="210" as="sourcePoint" />
+            <mxPoint x="405" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="card2_1" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="410" y="215" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="card2_2" value="N" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="410" y="255" width="20" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Kategori to Produk_Kelas (1:N) -->
+        <mxCell id="rel3" value="categorizes" style="endArrow=none;html=1;exitX=0;exitY=1;entryX=1;entryY=0;strokeColor=#d6b656;strokeWidth=3;fontColor=#d6b656;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="kategori" target="kelas">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="580" y="170" as="sourcePoint" />
+            <mxPoint x="490" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="card3_1" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="555" y="175" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="card3_2" value="N" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="495" y="255" width="20" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Produk_Kelas to Modul_Kelas (1:N) -->
+        <mxCell id="rel4" value="contains" style="endArrow=none;html=1;exitX=1;exitY=0.3;entryX=0;entryY=0.3;strokeColor=#6c8ebf;strokeWidth=3;fontColor=#6c8ebf;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="kelas" target="modul">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="490" y="340" as="sourcePoint" />
+            <mxPoint x="580" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="card4_1" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="495" y="325" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="card4_2" value="N" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="555" y="325" width="20" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Modul_Kelas to Material (1:N) -->
+        <mxCell id="rel5" value="includes" style="endArrow=none;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#996185;strokeWidth=3;fontColor=#996185;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="modul" target="material">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="750" y="340" as="sourcePoint" />
+            <mxPoint x="820" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="card5_1" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#996185;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="755" y="325" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="card5_2" value="N" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#996185;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="795" y="325" width="20" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- User to Kelas_Saya (1:N) -->
+        <mxCell id="rel6" value="enrolls" style="endArrow=none;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#56517e;strokeWidth=3;fontColor=#56517e;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="user" target="kelas_saya">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="135" y="250" as="sourcePoint" />
+            <mxPoint x="135" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="card6_1" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#56517e;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="140" y="255" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="card6_2" value="N" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#56517e;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="140" y="295" width="20" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Produk_Kelas to Kelas_Saya (1:N) -->
+        <mxCell id="rel7" value="enrolled by" style="endArrow=none;html=1;exitX=0;exitY=0.7;entryX=1;entryY=0.3;strokeColor=#b85450;strokeWidth=3;fontColor=#b85450;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="kelas" target="kelas_saya">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="320" y="420" as="sourcePoint" />
+            <mxPoint x="220" y="362" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="card7_1" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="295" y="405" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="card7_2" value="N" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="225" y="345" width="20" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- User to Order (1:N) -->
+        <mxCell id="rel8" value="orders" style="endArrow=none;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#ae4132;strokeWidth=3;fontColor=#ae4132;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="kelas_saya" target="order">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="135" y="460" as="sourcePoint" />
+            <mxPoint x="135" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="card8_1" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#ae4132;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="140" y="465" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="card8_2" value="N" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#ae4132;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="140" y="495" width="20" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Order to Pembayaran (1:1) -->
+        <mxCell id="rel10" value="pays" style="endArrow=none;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#36393d;strokeWidth=3;fontColor=#36393d;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="order" target="pembayaran">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="220" y="580" as="sourcePoint" />
+            <mxPoint x="320" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="card10_1" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#36393d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="225" y="565" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="card10_2" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#36393d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="295" y="565" width="20" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Produk_Kelas to Pretest (1:1) -->
+        <mxCell id="rel11" value="has" style="endArrow=none;html=1;exitX=1;exitY=1;entryX=0;entryY=0;strokeColor=#d79b00;strokeWidth=3;fontColor=#d79b00;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="kelas" target="pretest">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="490" y="480" as="sourcePoint" />
+            <mxPoint x="580" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="card11_1" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#d79b00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="495" y="465" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="card11_2" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#d79b00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="555" y="445" width="20" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- User to Review (1:N) -->
+        <mxCell id="rel12" value="reviews" style="endArrow=none;html=1;exitX=1;exitY=1;entryX=0;entryY=0;strokeColor=#d79b00;strokeWidth=2;fontColor=#d79b00;labelBackgroundColor=#ffffff;curved=1;" edge="1" parent="1" source="user" target="review">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="220" y="250" as="sourcePoint" />
+            <mxPoint x="820" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="card12_1" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#d79b00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="225" y="235" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="card12_2" value="N" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#d79b00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="795" y="445" width="20" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Produk_Kelas to Review (1:N) -->
+        <mxCell id="rel13" value="receives" style="endArrow=none;html=1;exitX=1;exitY=0.8;entryX=0;entryY=0.5;strokeColor=#d79b00;strokeWidth=3;fontColor=#d79b00;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="kelas" target="review">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="490" y="440" as="sourcePoint" />
+            <mxPoint x="820" y="530" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="card13_1" value="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#d79b00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="495" y="425" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="card13_2" value="N" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#d79b00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="795" y="515" width="20" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Legend -->
+        <mxCell id="legend" value="Legend:&#xa;PK: Primary Key&#xa;FK: Foreign Key" style="whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;rounded=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="70" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
